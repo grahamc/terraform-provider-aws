@@ -144,3 +144,43 @@ This resource exports the following attributes in addition to the arguments abov
 [Configuration options](https://developer.hashicorp.com/terraform/language/resources/syntax#operation-timeouts):
 
 - `create` - (Default `75m`)
+
+## Import
+
+In Terraform v1.12.0 and later, the [`import` block](https://developer.hashicorp.com/terraform/language/import) can be used with the `identity` attribute. For example:
+
+```terraform
+import {
+  to = aws_acm_certificate_validation.example
+  identity = {
+    "certificate_arn" = "arn:aws:acm:eu-central-1:123456789012:certificate/7e7a28d2-163f-4b8f-b9cd-822f96c08d6a"
+  }
+}
+
+resource "aws_acm_certificate_validation" "example" {
+  ### Configuration omitted for brevity ###
+}
+```
+
+### Identity Schema
+
+#### Required
+
+- `certificate_arn` (String) ARN of the certificate.
+
+In Terraform v1.5.0 and later, use an [`import` block](https://developer.hashicorp.com/terraform/language/import) to import certificate validations using the certificate ARN. For example:
+
+```terraform
+import {
+  to = aws_acm_certificate_validation.example
+  id = "arn:aws:acm:eu-central-1:123456789012:certificate/7e7a28d2-163f-4b8f-b9cd-822f96c08d6a"
+}
+```
+
+Using `terraform import`, import certificate validations using the certificate ARN. For example:
+
+```console
+% terraform import aws_acm_certificate_validation.example arn:aws:acm:eu-central-1:123456789012:certificate/7e7a28d2-163f-4b8f-b9cd-822f96c08d6a
+```
+
+Only certificates with status `ISSUED` can be imported.
