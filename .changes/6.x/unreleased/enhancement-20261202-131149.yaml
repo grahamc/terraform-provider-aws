@@ -1,0 +1,5 @@
+kind: enhancement
+time: 2026-12-02T13:11:49.375118-05:00
+custom:
+    Body: Add import support
+    Impact: resource/aws_acm_certificate_validation
