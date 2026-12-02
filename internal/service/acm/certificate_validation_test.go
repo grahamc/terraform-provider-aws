@@ -38,6 +38,15 @@ func TestAccACMCertificateValidation_basic(t *testing.T) {
 					resource.TestCheckResourceAttrPair(resourceName, names.AttrCertificateARN, certificateResourceName, names.AttrARN),
 				),
 			},
+			{
+				ResourceName:                         resourceName,
+				ImportState:                          true,
+				ImportStateIdFunc:                    acctest.AttrImportStateIdFunc(resourceName, names.AttrCertificateARN),
+				ImportStateVerify:                    true,
+				ImportStateVerifyIdentifierAttribute: names.AttrCertificateARN,
+				// Create can set the ID before the certificate is issued.
+				ImportStateVerifyIgnore: []string{names.AttrID},
+			},
 		},
 	})
 }
@@ -86,6 +95,15 @@ func TestAccACMCertificateValidation_validationRecordFQDNS(t *testing.T) {
 					testAccCheckCertificateValidationExists(ctx, t, resourceName),
 					resource.TestCheckResourceAttrPair(resourceName, names.AttrCertificateARN, certificateResourceName, names.AttrARN),
 				),
+			},
+			{
+				ResourceName:                         resourceName,
+				ImportState:                          true,
+				ImportStateIdFunc:                    acctest.AttrImportStateIdFunc(resourceName, names.AttrCertificateARN),
+				ImportStateVerify:                    true,
+				ImportStateVerifyIdentifierAttribute: names.AttrCertificateARN,
+				// Create can set the ID before the certificate is issued.
+				ImportStateVerifyIgnore: []string{names.AttrID, "validation_record_fqdns"},
 			},
 		},
 	})
