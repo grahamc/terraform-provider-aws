@@ -27,7 +27,6 @@ import (
 
 // @SDKResource("aws_acm_certificate_validation", name="Certificate Validation")
 // @ArnIdentity("certificate_arn")
-// @NoImport
 // @Testing(preIdentityVersion="v6.42.0")
 // @Testing(checkDestroyNoop=true)
 // @Testing(acmRootDomainTfVar="rootDomain")
@@ -134,6 +133,10 @@ func resourceCertificateValidationRead(ctx context.Context, d *schema.ResourceDa
 		return sdkdiag.AppendErrorf(diags, "reading ACM Certificate (%s): %s", arn, err)
 	}
 
+	// Import sets the ID to the certificate ARN. Set it to the issue time, as Create does.
+	if d.Id() == arn {
+		d.SetId(aws.ToTime(certificate.IssuedAt).String())
+	}
 	d.Set(names.AttrCertificateARN, certificate.CertificateArn)
 
 	return diags

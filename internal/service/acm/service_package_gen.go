@@ -65,6 +65,9 @@ func (p *servicePackage) SDKResources(ctx context.Context) []*inttypes.ServicePa
 			Identity: inttypes.RegionalARNIdentityNamed(names.AttrCertificateARN,
 				inttypes.WithIdentityDuplicateAttrs(names.AttrID),
 			),
+			Import: inttypes.SDKv2Import{
+				WrappedImport: true,
+			},
 		},
 	}
 }
